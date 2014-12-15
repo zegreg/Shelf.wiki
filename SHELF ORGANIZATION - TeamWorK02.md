@@ -1,4 +1,4 @@
-  Autores: Hugo Leal, José Oliveira, Filipa Estiveira
+     Autores: Hugo Leal, José Oliveira, Filipa Estiveira
 
 
 
@@ -111,6 +111,14 @@ Figura 1 : Representação gráfica UML dos repositórios </b></font></li>
 <font size="1"><b>
 Figura 2 : Representação gráfica UML do modelo de domínio User </b></font></li>
 
+----------
+
+<br><br><br>
+
+![](https://dl.dropboxusercontent.com/s/c9ru890ayuux97b/UmlCommands.jpg?dl=0)
+<font size="1"><b>
+Figura 3 : Representação gráfica UML dos comandos implementados </b></font></li>
+
 
 **Descrição da solução:**
 
@@ -180,9 +188,9 @@ A formanda *Filipa Estiveira* teve uma participação menos importante na discus
 
 Durante o desenvolvimento do projecto, deparamo-nos com algumas falhas cometidas e que posteriormente serão alvo de correcção. 
 
-O método insert() no repositório geral, este método não faz distinção na adicção de elementos e como tal, foi necessário implementar um método add() no InMemoryRepository. Contudo ao implementar esse método criámos uma Database de Map <String, UserInterface>, ou seja quando utilizamos o método insert(), funciona, isto é os user são adicionados na Repository, mas deixamos de ter os metodos de pesquisa implementados no InMemoryRepository. Mas o nosso objectivo é adicionar nos UserRepository, por isso utilizamos o método add(). Contudo ao utilizar o add(), não podemos fazer uma pesquisa nos Repository, pois este não os contém.
+O método insert() no repositório geral, este método não faz distinção na adição de elementos e como tal, foi necessário implementar um método add() no InMemoryRepository. Contudo ao implementar esse método criámos uma Database de Map <String, UserInterface>, ou seja quando utilizamos o método insert(), funciona, isto é os user são adicionados na Repository, mas deixamos de ter os metodos de pesquisa implementados no InMemoryRepository. Mas o nosso objectivo é adicionar nos UserRepository, por isso utilizamos o método add(). Contudo ao utilizar o add(), não podemos fazer uma pesquisa nos Repository, pois este não os contém.
 
 No comando PostShelfCollectionElement, alteramos a posição do placeholder, id pelo type, porque começo a entrar em conflito com o PostShelfElement. A explicação encontra-se nas funções do CommandParser, que não aceita dois  placeholders num nó. 
 Este commando não adicina colecções a colecções e não verfica se a coleção está na estante indicada. Adiciona apenas um elemento a uma dada colecção.
 
-No projecto faltou implementar algumas exceçoes, documentar correctamente os comandos e melhorar o desempenho da app, que irá ser motivo de melhoria
+No projecto faltou implementar algumas exceçoes, fazer mais testes, documentar correctamente os comandos e melhorar o desempenho da app, que irá ser motivo de melhoria numa fase posterior.
