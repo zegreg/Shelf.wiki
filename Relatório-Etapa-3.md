@@ -59,7 +59,7 @@ Os comandos escolhidos são:
 
 <br>
 
-![](https://dl.dropboxusercontent.com/s/7dfuevp5dcw9fzm/uiuser.jpg?dl=0)
+![](https://dl.dropboxusercontent.com/s/tk4tcmhl88luqtt/uiuser.jpg?dl=0)
 
 
 <font size="2"><b>
@@ -75,7 +75,7 @@ Figura 1 : Representação gráfica UML da UI para o User. </b></font></li>
 
 
 
-![](https://dl.dropboxusercontent.com/s/aotr4dwsts5317f/uishelf.jpg?dl=0)
+![](https://dl.dropboxusercontent.com/s/jnszbrov7jpbz3d/uishelf.jpg?dl=0)
 
 <font size="2"><b>
 <br>
@@ -86,7 +86,7 @@ Figura 2 : Representação gráfica UML da UI para a Shelf.</b></font></li>
 <br><br><br>
 
 
-![](https://dl.dropboxusercontent.com/s/fqsmbvukzz25s7t/ui1.jpg?dl=0)
+![](https://dl.dropboxusercontent.com/s/c9dxlh1bhux1wrh/ui.jpg?dl=0)
 <font size="2"><b>
 
 <br>
@@ -97,7 +97,7 @@ Figura 3 : Representação gráfica UML dos comandos implementados para a UI. </
 <br><br><br>
 
 
-![](https://dl.dropboxusercontent.com/s/6ms8cvxqlreln4r/uilogin.jpg?dl=0)
+![](https://dl.dropboxusercontent.com/s/x6jnc4y82swy3rj/UILogin.jpg?dl=0)
 <font size="2"><b>
 
 <br>
@@ -267,5 +267,6 @@ Para fazê-la funcionar, implementamos dois métodos:<br><br>
 ----------
 
 A distribuição de tarefas no grupo tem vindo a seguir o mesmo método das etapas anteriores.
+
 
 
