@@ -281,7 +281,7 @@ Um outro problema encontrado, foi a execução na linha de comando da aplicaçã
 Nesta etapa do trabalho, podemos considerar que os aspectos a melhorar são todos aqueles que são relativos à assimilação da matéria teórica (tempo).<br>
 . Necessidade de separar os repositórios do domínio: para a construção da aplicação de modo a que seja dada a responsabilidade de atribuir os ID aos repositórios. Nesta etapa essa responsabilidade está nas classes AbstractShelf() e AbstractElement(). Esta separação será a confirmação da separação física dos diversos módulos do projecto. Ao falarmos de módulos não estamos a pensar em código, mas sim organização. E quando se pensa em organização, temos que conhecer os conceitos de pacote, camada, módulo. É como tentar arrumar a casa sem conhecer o conceito de caixa, e saber que existem vários tipos de caixa e que umas encaixam nas outras. <br>
 . Eliminar codigo repetido: a existência de código repetido no projecto indica a não utilização dos princípios relativos a herança e polimorfismo. <br>
-. Aplicar log às excepções: nesta etapa não foram aplicados quaisquer loggers às excepções. A ideia por trás deste tratamento das excepções é devolver, na UI os erros detectados. <br>
+. Aplicar log às excepções: nesta etapa não foram aplicados quaisquer loggers às excepções. A ideia por trás deste tratamento das excepções é devolver, na UI as  mensagens relativas aos erros detectados ou então meramente informativas (estatísticas de *runtime*) para que possam ser posteriormente recuperadas e analizadas.  <br>
 . Eliminar o ciclo de dependência (repositório, dominio e parser): foram detectadas, pelo *Sonar*, 5 dependências (1 entre directorias e 4 entre ficheiros) que deverão ser eliminadas. <br>
 
 
