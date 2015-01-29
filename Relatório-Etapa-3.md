@@ -1,4 +1,4 @@
- Autores: Hugo Leal, José Oliveira, Filipa Estiveira
+  Autores: Hugo Leal, José Oliveira, Filipa Estiveira
 
 
 
@@ -24,33 +24,26 @@ Esta aplicação apenas disponibiliza as suas funcionalidades após autenticaç�
 
 <br>
 
-Para além da gestão de utilizadores, a aplicação deverá suportar a execução de comandos implementados nas etapas anteriores.<br> 
+Para além da gestão de utilizadores:<ul>
+<li> **Login**;
+<li> **SaveUser** (Post User);
+<li> **SearchUser** (Get User);
+<li> **UserDetails** (Get Users);
+<li> **PatchUser** (Patch User);
+</li></ul>
+
+A aplicação  suporta a execução de comandos implementados nas etapas anteriores.<br> 
 Os comandos escolhidos são:
 
-- AdminLogin;
+- **SaveShelf** (Post Shelf);
+- **ShelfDetails** (Get Shelves);
+- **ShelfElementsAvailability** (Get Shelf);
 - **Book** (Post Book);
 - **BookCollection** (Post BookCollection);
 - **CD** (Post CD);
 - **CDCollection** (Post CDCollection);
 - **DVD** (Post DVDCollection);
 - **DVDCollection** (Post DVDCollection);
-- Help;
-- ImagePanel;
-- Login;
-- MainFrame;
-- PatchUser;
-- **SaveShelf** (Post Shelf);
-- **SaveUser** (Post User);
-- **SearchUser** (Get User);
-- **ShelfDetails** (Get Shelves);
-- **ShelfElementsAvailability** (Get Shelf);
-- ShelfRepositorySwing;
-- **UserDetails** (Get Users);
-- UserRepositorySwing.
-   
-
-
-
 
 
 <br><br><br>
@@ -173,7 +166,7 @@ Figura 14 : *Sonar* - análise do *Sonar* ao projecto.</b></font></li>
 <font size="2"><b>
 
 <br>
-Figura 15 : *Sonar* - análise do *Sonar* ao technical debt de cada componente do projecto.</b></font></li>
+Figura 15 : *Sonar* - análise do *Sonar* ao *technical debt* de cada componente do projecto.</b></font></li>
 
 <br><br>
 ###Descrição da solução:
@@ -191,19 +184,22 @@ Utilizamos vários componentes, tais como: botões, entradas de texto, tabelas, 
 
  >Caracterização dos vários elementos da solução:
 
-Utilizamos a  classe *JOptionPane* para mostrar uma janel de mensagens, confirmação e erros.<br> 
+Utilizamos a  classe *JOptionPane* para mostrar janelas de mensagens, confirmação e erros.<br> 
 *JOptionPane.showMessageDialog(null, "Mensagem!")*;<br><br>
-Diversos tipos de eventos:
 
-- para abrir novas janelas;
-- para executar os comandos do modelo do codigo.
-<br><br>
 
 Usamos frequentemente classes internas para responder aos eventos da classe principal (*SRP*, encapsulamento). Temos que ter um objecto de *listener* para cada evento e temos que ter classes diferentes para cada tipo de evento gerado.<br><br>
+
+Distinguimos dois tipos de eventos:
+<ul><li> para abrir novas janelas (AWT Event Thread);
+<li> para executar os comandos do domínio (SwingWorker Thread), pela chamada do método call() dos comandos de domínio.
+</ul></li>
+<br><br>
+
 O *Maven* é outra ferramenta de *build* do grupo *apache*. Tem tarefas pré-definidas, chamadas *goals*, que são agrupadas por plugins. Por exemplo, o plugin *compiler* possui *goals* como *compile*, que compila o código fonte, e o *testCompile*, que compila os nossos *unit tests*.<br>
 A unidade básica do *Maven* é um arquivo XML, onde se declaram todas as informações do projecto. A partir do *pom*, o *Maven* vai poder compilar, testar, empacotar, etc. e criar o *jar*. Esse arquivo é conhecido como o **POM: Project Object Model**. A menor versão possível dele é como a que segue:<br>
 
-**VERIFICAR SE ESTÁ CORRECTO A PARTE QUE SE SEGUE ATÉ PRÓXIMO TÓPICO**
+
 
          <project> 
           <modelVersion>4.0.0</modelVersion> 
@@ -214,8 +210,8 @@ A unidade básica do *Maven* é um arquivo XML, onde se declaram todas as inform
 
 
 
-Aqui indicamos que queremos usar a versão 4.0.0 do formato dos *POM*s do *Maven*, que o grupo que representa o nosso id é gd.wa e que o nosso artefacto chama-se minimal-pom, de versão 1.0-SNAPSHOT. O artefacto é um *JAR*.
-No *Maven*, podemos declarar que, para aquele nosso projeto, temos a necessidade de um outro artefacto. Fazemos isso através da *tag* de dependências:<br>
+Aqui indicamos que queremos usar a versão 4.0.0 do formato dos *POM*s do *Maven*, que o grupo que representa o nosso id é gd.wa e que o nosso artefacto chama-se minimal-pom, de versão 1.0-SNAPSHOT. 
+No *Maven*, podemos declarar que, para o GUI,  existe uma dependência com o domínio. Fazemos isso através da *tag* de dependências:<br>
 
        <dependencies>
         <dependency>
@@ -244,18 +240,18 @@ Figura 16 : *Maven shade plugin*.</b></font></li>
  >Identificação de técnicas, metodologias e padrões de desenho utilizados:
  
 Toda a API do *Swing* é feita usando os mais variados padrões de desenho, procurando deixar sua arquitetura bastante flexível, extensível e modularizada. Um dos padrões base usados pelo *Swing* é o *Composite* aplicado aos componentes e contentores. A ideia é que todo componente é também um contentor de outros componentes.
-O nosso aplicativo baseou-se mais na herança  do que  propriamente no uso de composição, de modo a simplificar o trabalho com a API.<br> 
+O nosso aplicativo baseou-se na herança  e na composição, de modo a simplificar o trabalho com a API.<br> 
 *JPanel* é um componente adicionado ao *JFrame*, mas o *JPanel* também é um contentor onde adicionamos outros componentes, os *JButtons*.<br><br>
-O *Swing* apresenta o conceito de *Listeners* que são interfaces que implementamos para sobrescrever métodos que serão desencadeados pelas acções sobre um botão.  No nosso caso, para fazer um método ser desencadeado ao clique do botão, usamos a maioritariamente a interface *ActionListener* e pelo menos uma vez *Mouselistener*.<br> Essa interface dá-nos um método *actionPerformed*:<br><br>
+O *Swing* apresenta o conceito de *Listeners* que são interfaces que implementamos para sobrescrever métodos que serão desencadeados pelas acções sobre um botão.  No nosso caso, para fazer um método ser desencadeado ao clique do botão, usamos a maioritariamente a interface *ActionListener*.<br> Essa interface dá-nos um método *actionPerformed*:<br><br>
 public void *actionPerformed(ActionEvent e)* {<br>
   // ... tratamento do evento aqui... <br>
 }
 <br><br>
 Quando executamos um programa com *Swing/AWT*, uma nova *thread* é criada, além da principal, para tratar do desenho da interface e da interacção do utilizador.
 Gerenciar essas *threads* todas e conseguir sincronizar tudo correctamente, executando tudo no seu devido lugar, foi uma tarefa difícil. Como criamos vários *listeners* para eventos, criamos varias linhas de execução, para além da principal, os *listener* são executados pela *thread* do *AWT* e não pela *thread* do *main*.<br>
-Para facilitar a nossa primeira abordagem a este tema complexo, decidimos utilizar a framework *SwingWorker*.<br>
+Para facilitar a nossa primeira abordagem a este tema complexo, decidimos utilizar a *SwingWorker*.<br>
 A classe *SwingWorker*  permite executar códigos numa *thread* nova concorrentemente a outras tarefas da *thread* do *AWT*. Essa classe traz toda a infra-estrutura necessária para fazer a comunicação entre essas *threads* de forma segura - *Thread safe*.<br><br>
-Para fazê-la funcionar, implementamos dois métodos:<br><br>
+Para fazê-la funcionar, fizemos @Override de dois métodos:<br><br>
 - *doInBackground*() - contém o código pesado que deve ser executado na *thread* concorrente. Pode devolver algum objecto que será enviado para a *thread* do *AWT*;<br>
 - *done*() - é executado na *thread* do *AWT* logo que o *doInBackground* termina. Aqui podemos recuperar o objecto devolvido na outra *thread* e actualizar os itens da interface.<br><br>
 
@@ -269,4 +265,26 @@ Para fazê-la funcionar, implementamos dois métodos:<br><br>
 A distribuição de tarefas no grupo tem vindo a seguir o mesmo método das etapas anteriores.
 
 
+###Conclusão
 
+----------
+
+- Dúvidas<br>
+
+Relativamente às dúvidas que surgiram nesta etapa do trabalho, estas relacionam-se maioritariamente com a melhor maneira de fazer código que seja simultâneamente eficaz para o programador e suficientemente claro/intuitivo para o utilizador.<br>
+Na construção da aplicação, não foi clara nem fácil, a separação em módulos independentes das diversas partes, visto que esta separação "partia" muitas das classes anteriormente implementadas. Contudo conseguimos obter um projecto *Maven* com 3 módulos príncipais: *Domínio*, *GUI* e *Command Line*.
+Tivemos que criar novos comandos de domínio que fazem a interface entre o *Domínio* e a *GUI*.
+Um outro problema encontrado, foi a execução na linha de comando da aplicação *GUI*, isto porque as imagens e ficheiros utilizados e colocados na resources, não era encontrados. Uma solução encontrada foi a utilização do *ClassLoader()* e o método *getResources()*.
+
+- Aspectos a melhorar e/ou validar<br>
+
+Nesta etapa do trabalho, podemos considerar que os aspectos a melhorar são todos aqueles que são relativos à assimilação da matéria teórica (tempo).<br>
+. Necessidade de separar os repositórios do domínio: para a construção da aplicação de modo a que seja dada a responsabilidade de atribuir os ID aos repositórios. Nesta etapa essa responsabilidade está nas classes AbstractShelf() e AbstractElement(). Esta separação será a confirmação da separação física dos diversos módulos do projecto. Ao falarmos de módulos não estamos a pensar em código, mas sim organização. E quando se pensa em organização, temos que conhecer os conceitos de pacote, camada, módulo. É como tentar arrumar a casa sem conhecer o conceito de caixa, e saber que existem vários tipos de caixa e que umas encaixam nas outras. <br>
+. Eliminar codigo repetido: a existência de código repetido no projecto indica a não utilização dos princípios relativos a herança e polimorfismo. <br>
+. Aplicar log às excepções: nesta etapa não foram aplicados quaisquer loggers às excepções. A ideia por trás deste tratamento das excepções é devolver, na UI os erros detectados. <br>
+. Eliminar o ciclo de dependência (repositório, dominio e parser): foram detectadas, pelo *Sonar*, 5 dependências (1 entre directorias e 4 entre ficheiros) que deverão ser eliminadas. <br>
+
+
+- Possíveis extensões ao modelo<br>
+
+Podem ser acrescentadas à aplicação mais comandos, conforme a necessidade do cliente, tendo por base o domínio da aplicação.
